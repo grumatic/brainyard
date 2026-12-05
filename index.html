@@ -727,10 +727,16 @@ span.ap-marker-container:hover span.ap-marker {
   .walkthrough strong,.walkthrough em{color:#cdd6f4}
   .walkthrough ul{padding-left:1.3rem;margin:.4rem 0}
   .walkthrough li{margin:.25rem 0}
+  .deprecated{background:#1e1e2e;border:1px solid #fab387;border-left:4px solid #fab387;border-radius:6px;padding:.9rem 1.1rem;margin:1rem 0 1.5rem;color:#cdd6f4}
+  .deprecated p{margin:.35rem 0} .deprecated strong{color:#fab387}
 </style>
 </head>
 <body>
 <h1>Brainyard <code>by</code> — Tutorials</h1>
+<div class="deprecated" role="note">
+<p><strong>Deprecated: Brainyard (<code>by</code>) is no longer updated.</strong> The JVM-based Brainyard is no longer maintained. Everything it set out to do continues in <a href="https://github.com/grumatic/brainyard-jolt">grumatic/brainyard-jolt</a> (<code>byj</code>), which moved the agent runtime to <a href="https://github.com/jolt-lang/jolt">jolt</a>, a native runtime. Please follow that repository instead.</p>
+<p>These walkthroughs were recorded with the JVM-based <code>by</code> and are kept for reference only, as is the <a href="https://github.com/grumatic/brainyard">brainyard repository</a> (final release: <a href="https://github.com/grumatic/brainyard/releases/tag/v0.6.0">v0.6.0</a>).</p>
+</div>
 <p>Self-contained terminal walkthroughs — casts and player are inlined, so this page works offline with no server. Regenerate with <code>bb tutorial:output</code>.</p>
 <section class="tut">
   <h2>Hello, brainyard — recording substrate smoke test</h2>
