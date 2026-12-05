@@ -1,6 +1,13 @@
 # Brainyard
 
-> **v0.6.0 is live** ([release notes](https://github.com/grumatic/brainyard/releases/tag/v0.6.0) · [changelog](CHANGELOG.md)). **Agents can now talk to agents in other processes, and be talked to by them**: A2A (Agent2Agent — the Linux Foundation standard, JSON-RPC 2.0 over HTTP with SSE) closes both directions. A remote peer's skills register as ordinary agents, so a remote agent is asked with *exactly the same commands* as a local one — inheriting the reach policy, call-depth guard and eviction unchanged; there is deliberately no `a2a$ask`. `by a2a serve` exposes local agents inbound, and because that executes prompts against your workspace it is off by default, token-required, loopback-bound, and gated behind an empty allow-list. Plus a **user-scope project registry** (`by projects`), a `debug-agent` that can debug the shipped binary itself with no git checkout, and a bash tool that no longer hangs on a credential prompt. The **feature registry** over the config schema now spans 48 features across 11 families, queryable through `/feature` and `feature$*` — declared dependencies mean a gate set `true` can still resolve `off`, and `feature$explain` tells you which layer supplied the value and what's unmet. Opus remains the default model (`claude-code:opus` out of the box). Platform coverage: **macOS arm64** native binary plus a portable **JDK 21+ uberjar**; Linux and macOS amd64 binaries via the uberjar.
+> [!WARNING]
+> **Deprecated: this repository is no longer updated.** The JVM-based Brainyard is no longer maintained. Everything Brainyard set out to do continues in **[grumatic/brainyard-jolt](https://github.com/grumatic/brainyard-jolt)** (`byj`), where it is being improved and extended. Please follow that repository instead.
+>
+> **Why the move.** The JVM has many strengths, but Brainyard needed a native runtime, so the agent runtime moved to [jolt](https://github.com/jolt-lang/jolt) (Clojure on Chez Scheme, no JVM).
+>
+> **What happens to this repo.** It holds a lot of experimental work, so it is kept **for reference only**. There will be no new releases, fixes or features. The final release is [v0.6.0](https://github.com/grumatic/brainyard/releases/tag/v0.6.0). New work, issues and contributions belong in [brainyard-jolt](https://github.com/grumatic/brainyard-jolt).
+
+> **v0.6.0, the final release** ([release notes](https://github.com/grumatic/brainyard/releases/tag/v0.6.0) · [changelog](CHANGELOG.md)). **Agents can now talk to agents in other processes, and be talked to by them**: A2A (Agent2Agent — the Linux Foundation standard, JSON-RPC 2.0 over HTTP with SSE) closes both directions. A remote peer's skills register as ordinary agents, so a remote agent is asked with *exactly the same commands* as a local one — inheriting the reach policy, call-depth guard and eviction unchanged; there is deliberately no `a2a$ask`. `by a2a serve` exposes local agents inbound, and because that executes prompts against your workspace it is off by default, token-required, loopback-bound, and gated behind an empty allow-list. Plus a **user-scope project registry** (`by projects`), a `debug-agent` that can debug the shipped binary itself with no git checkout, and a bash tool that no longer hangs on a credential prompt. The **feature registry** over the config schema now spans 48 features across 11 families, queryable through `/feature` and `feature$*` — declared dependencies mean a gate set `true` can still resolve `off`, and `feature$explain` tells you which layer supplied the value and what's unmet. Opus remains the default model (`claude-code:opus` out of the box). Platform coverage: **macOS arm64** native binary plus a portable **JDK 21+ uberjar**; Linux and macOS amd64 binaries via the uberjar.
 
 Brainyard is an **agent runtime** that happens to wear a terminal UI — not a chat box in front of a provider API. The shipping binary is `by`: it runs interactive TUI sessions, answers one-shot questions, and drives **26 built-in agents** across 10 subcommands (`run`, `ask`, `agents`, `models`, `config`, `sessions`, `projects`, `memory`, `events`, `a2a`). Providers: `claude-code` (the default — drives the local Claude CLI, no API key), `anthropic`, `openai`, `bedrock`, `google`, `groq`, `ollama`, `apple-fm`, plus OpenAI-compatible endpoints (`openrouter`, `together`, `fireworks`, `deepseek`, `mistral`, `azure`).
 
@@ -26,6 +33,13 @@ Start with [`docs/core/agent.md`](docs/core/agent.md) for the architecture, or [
 <!-- ![Brainyard TUI demo](docs/img/demo.gif) -->
 
 ## Install
+
+> **Note:** the instructions below install the final, unmaintained v0.6.0 release. For the maintained successor, install `byj` from [brainyard-jolt](https://github.com/grumatic/brainyard-jolt#installing):
+>
+> ```bash
+> brew tap grumatic/tap
+> brew install grumatic/tap/byj
+> ```
 
 ### macOS / Linux — one-line install
 
@@ -119,7 +133,7 @@ Tenant isolation today is **Docker-per-session** (a real OS boundary, not seatbe
 
 ## Contributing
 
-Contributions are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) for the development setup, workspace layout, and PR conventions.
+This repository is kept for reference and no longer accepts contributions. To contribute, see [brainyard-jolt's `CONTRIBUTING.md`](https://github.com/grumatic/brainyard-jolt/blob/main/CONTRIBUTING.md). The original development setup and workspace layout for this codebase remain documented in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 
